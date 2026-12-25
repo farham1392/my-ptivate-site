@@ -1,0 +1,6 @@
+{
+  "name": "Zarrin — Farham",
+  "description": "Bilingual (Persian/English) personal portfolio, resume, project showcase, and content administration panel for Farham, Inventor & Researcher.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

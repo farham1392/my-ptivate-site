@@ -1,0 +1,157 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ورود مدیر — Zarrin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11908e07687eddae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#16130F',
+        'ink-soft': '#3A342C',
+        'parchment': '#F4EFE6',
+        'parchment-deep': '#E7DFD2',
+        'surface': '#FBF8F3',
+        'gold': '#C6A15B',
+        'gold-soft': '#E7D7A1',
+        'gold-ink': '#6E5420',
+        'bronze': '#8C6239',
+        'line': '#D9D0C2',
+        'on-ink': '#F4EFE6',
+        'muted-on-ink': '#C8BBA8',
+        'error': '#8E3B32',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'md': '6px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '40px',
+        'xxl': '72px',
+        'section': '96px',
+        'gutter': '24px',
+        'page-max': '1120px',
+        'margin-desktop': '48px',
+        'margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'eyebrow': ['"Outfit"', 'sans-serif'],
+        'meta': ['"Outfit"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-fa': ['64px', { lineHeight: '1.15', letterSpacing: '0em', fontWeight: '700' }],
+        'headline-fa': ['40px', { lineHeight: '1.25', letterSpacing: '0em', fontWeight: '650' }],
+        'title-fa': ['24px', { lineHeight: '1.35', letterSpacing: '0em', fontWeight: '600' }],
+        'body-fa': ['17px', { lineHeight: '1.85', letterSpacing: '0em', fontWeight: '400' }],
+        'label-fa': ['13px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '500' }],
+        'display-latin': ['64px', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '560' }],
+        'eyebrow-latin': ['12px', { lineHeight: '1', letterSpacing: '0.16em', fontWeight: '500' }],
+        'meta-latin': ['14px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '450' }],
+        'display-en': ['64px', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '560' }],
+        'headline-en': ['40px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '560' }],
+        'title-en': ['24px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '560' }],
+        'body-en': ['17px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'label-en': ['13px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;450;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html[lang="fa"] { font-family: 'Vazirmatn', sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-parchment text-ink min-h-screen flex items-center justify-center p-margin-desktop">
+
+  <main class="w-full max-w-[420px] flex flex-col gap-md">
+    <form id="admin-login-form" novalidate class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-lg">
+      <div class="flex flex-col items-start gap-md">
+        <span class="w-6 h-px bg-gold" aria-hidden="true"></span>
+        <h1 class="text-title-fa text-ink" data-design-text-token="title-fa">ورود مدیر</h1>
+      </div>
+
+      <!-- Email -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="email" class="flex flex-col gap-xs">
+        <span class="text-label-fa font-medium text-ink" data-design-text-token="label-fa">ایمیل</span>
+        <input id="login-email" type="email" inputmode="email" dir="ltr" placeholder="name@domain.com" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en placeholder:text-ink-soft/60 focus:border-gold-ink focus:ring-0 focus:outline-none">
+      </label>
+
+      <!-- Password -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-xs">
+        <span class="text-label-fa font-medium text-ink" data-design-text-token="label-fa">گذرواژه</span>
+        <input id="login-password" type="password" autocomplete="current-password" dir="ltr" placeholder="••••••••" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en placeholder:text-ink-soft/60 focus:border-gold-ink focus:ring-0 focus:outline-none">
+      </label>
+
+      <p id="login-error" hidden role="alert" class="text-label-fa text-error" data-design-text-token="label-fa">
+        ایمیل یا گذرواژه درست نیست.
+      </p>
+
+      <!-- One Gold Button -->
+      <button data-component-id="button-primary-fa" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center h-12 px-lg rounded-md bg-gold text-ink text-label-fa hover:bg-gold-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change">
+        <span data-design-text-token="label-fa">ورود</span>
+      </button>
+
+      <a href="#" class="text-gold-ink text-label-fa underline underline-offset-[3px] hover:text-ink w-fit" data-design-text-token="label-fa">بازگشت به سایت</a>
+    </form>
+
+    <p class="text-label-fa text-ink-soft px-xs" data-design-text-token="label-fa">
+      نکته وضعیت خطا: در صورت اشتباه بودن اطلاعات، کادرها با رنگ خطا و جمله «ایمیل یا گذرواژه درست نیست.» نمایش داده می‌شوند.
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var form = document.getElementById('admin-login-form');
+      var email = document.getElementById('login-email');
+      var password = document.getElementById('login-password');
+      var err = document.getElementById('login-error');
+      if (form && email && password && err) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var invalid = !email.value.trim() || !password.value.trim();
+          err.hidden = !invalid;
+          email.classList.toggle('border-error', invalid);
+          email.classList.toggle('border-line', !invalid);
+          password.classList.toggle('border-error', invalid);
+          password.classList.toggle('border-line', !invalid);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

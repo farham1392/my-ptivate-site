@@ -1,0 +1,327 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ---- Global Primitive Helpers ----
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          request.auth.token.email_verified == true &&
+          request.auth.token.email == 'fatemehzamani5697@gmail.com'
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isBoundedString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidEmail(val) {
+      return isBoundedString(val, 3, 160) && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidSafeUrlOrEmpty(val) {
+      return val is string && val.size() <= 500 && (
+        val == '' ||
+        val.matches('^https://.*') ||
+        val.matches('^http://.*') ||
+        val.matches('^/src/assets/images/.*')
+      );
+    }
+
+    // ---- Site Content Validation Blueprints ----
+    function isValidHomeContent(data) {
+      return data.keys().hasAll([
+          'nameFa', 'nameEn', 'roleFa', 'roleEn',
+          'introFa', 'introEn', 'focusItems', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'eyebrowEn', 'nameFa', 'nameEn', 'roleFa', 'roleEn',
+          'introFa', 'introEn', 'resumeCtaFa', 'resumeCtaEn',
+          'projectsCtaFa', 'projectsCtaEn', 'aboutTeaserFa', 'aboutTeaserEn',
+          'moreAboutFa', 'moreAboutEn', 'focusItems', 'updatedAt'
+        ]) &&
+        (!('eyebrowEn' in data) || isBoundedString(data.eyebrowEn, 1, 60)) &&
+        isBoundedString(data.nameFa, 1, 80) &&
+        isBoundedString(data.nameEn, 1, 80) &&
+        isBoundedString(data.roleFa, 1, 120) &&
+        isBoundedString(data.roleEn, 1, 120) &&
+        isBoundedString(data.introFa, 1, 600) &&
+        isBoundedString(data.introEn, 1, 600) &&
+        (!('resumeCtaFa' in data) || isBoundedString(data.resumeCtaFa, 1, 60)) &&
+        (!('resumeCtaEn' in data) || isBoundedString(data.resumeCtaEn, 1, 60)) &&
+        (!('projectsCtaFa' in data) || isBoundedString(data.projectsCtaFa, 1, 60)) &&
+        (!('projectsCtaEn' in data) || isBoundedString(data.projectsCtaEn, 1, 60)) &&
+        (!('aboutTeaserFa' in data) || isBoundedString(data.aboutTeaserFa, 1, 800)) &&
+        (!('aboutTeaserEn' in data) || isBoundedString(data.aboutTeaserEn, 1, 800)) &&
+        (!('moreAboutFa' in data) || isBoundedString(data.moreAboutFa, 1, 80)) &&
+        (!('moreAboutEn' in data) || isBoundedString(data.moreAboutEn, 1, 80)) &&
+        data.focusItems is list && data.focusItems.size() <= 6 &&
+        (data.focusItems.size() == 0 || data.focusItems[0] is map) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidAboutContent(data) {
+      return data.keys().hasAll([
+          'titleFa', 'titleEn', 'paragraphsFa', 'paragraphsEn',
+          'principles', 'tools', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'eyebrowFa', 'eyebrowEn', 'titleFa', 'titleEn',
+          'paragraphsFa', 'paragraphsEn',
+          'principlesHeadingFa', 'principlesHeadingEn', 'principles',
+          'toolsHeadingFa', 'toolsHeadingEn', 'tools',
+          'ctaHeadingFa', 'ctaHeadingEn', 'ctaButtonFa', 'ctaButtonEn',
+          'updatedAt'
+        ]) &&
+        (!('eyebrowFa' in data) || isBoundedString(data.eyebrowFa, 1, 60)) &&
+        (!('eyebrowEn' in data) || isBoundedString(data.eyebrowEn, 1, 60)) &&
+        isBoundedString(data.titleFa, 1, 80) &&
+        isBoundedString(data.titleEn, 1, 80) &&
+        data.paragraphsFa is list && data.paragraphsFa.size() <= 8 &&
+        (data.paragraphsFa.size() == 0 || data.paragraphsFa[0] is string) &&
+        data.paragraphsEn is list && data.paragraphsEn.size() <= 8 &&
+        (data.paragraphsEn.size() == 0 || data.paragraphsEn[0] is string) &&
+        (!('principlesHeadingFa' in data) || isBoundedString(data.principlesHeadingFa, 1, 80)) &&
+        (!('principlesHeadingEn' in data) || isBoundedString(data.principlesHeadingEn, 1, 80)) &&
+        data.principles is list && data.principles.size() <= 6 &&
+        (data.principles.size() == 0 || data.principles[0] is map) &&
+        (!('toolsHeadingFa' in data) || isBoundedString(data.toolsHeadingFa, 1, 80)) &&
+        (!('toolsHeadingEn' in data) || isBoundedString(data.toolsHeadingEn, 1, 80)) &&
+        data.tools is list && data.tools.size() <= 16 &&
+        (data.tools.size() == 0 || data.tools[0] is map) &&
+        (!('ctaHeadingFa' in data) || isBoundedString(data.ctaHeadingFa, 1, 120)) &&
+        (!('ctaHeadingEn' in data) || isBoundedString(data.ctaHeadingEn, 1, 120)) &&
+        (!('ctaButtonFa' in data) || isBoundedString(data.ctaButtonFa, 1, 60)) &&
+        (!('ctaButtonEn' in data) || isBoundedString(data.ctaButtonEn, 1, 60)) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidResumeContent(data) {
+      return data.keys().hasAll([
+          'roleFa', 'roleEn', 'cityFa', 'cityEn',
+          'shortBioFa', 'shortBioEn', 'email',
+          'expertise', 'languages', 'experiences', 'educations', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'eyebrowFa', 'eyebrowEn', 'titleFa', 'titleEn',
+          'roleFa', 'roleEn', 'cityFa', 'cityEn',
+          'shortBioFa', 'shortBioEn', 'email',
+          'expertise', 'languages', 'experiences', 'educations', 'updatedAt'
+        ]) &&
+        (!('eyebrowFa' in data) || isBoundedString(data.eyebrowFa, 1, 60)) &&
+        (!('eyebrowEn' in data) || isBoundedString(data.eyebrowEn, 1, 60)) &&
+        (!('titleFa' in data) || isBoundedString(data.titleFa, 1, 80)) &&
+        (!('titleEn' in data) || isBoundedString(data.titleEn, 1, 80)) &&
+        isBoundedString(data.roleFa, 1, 120) &&
+        isBoundedString(data.roleEn, 1, 120) &&
+        isBoundedString(data.cityFa, 1, 80) &&
+        isBoundedString(data.cityEn, 1, 80) &&
+        isBoundedString(data.shortBioFa, 1, 600) &&
+        isBoundedString(data.shortBioEn, 1, 600) &&
+        isValidEmail(data.email) &&
+        data.expertise is list && data.expertise.size() <= 16 &&
+        (data.expertise.size() == 0 || data.expertise[0] is map) &&
+        data.languages is list && data.languages.size() <= 8 &&
+        (data.languages.size() == 0 || data.languages[0] is map) &&
+        data.experiences is list && data.experiences.size() <= 20 &&
+        (data.experiences.size() == 0 || data.experiences[0] is map) &&
+        data.educations is list && data.educations.size() <= 10 &&
+        (data.educations.size() == 0 || data.educations[0] is map) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidProjectsMetaContent(data) {
+      return data.keys().hasAll(['titleFa', 'titleEn', 'introFa', 'introEn', 'categories', 'updatedAt']) &&
+        data.keys().hasOnly(['titleFa', 'titleEn', 'introFa', 'introEn', 'categories', 'updatedAt']) &&
+        isBoundedString(data.titleFa, 1, 80) &&
+        isBoundedString(data.titleEn, 1, 80) &&
+        isBoundedString(data.introFa, 1, 400) &&
+        isBoundedString(data.introEn, 1, 400) &&
+        data.categories is list && data.categories.size() <= 8 &&
+        (data.categories.size() == 0 || data.categories[0] is map) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidContactContent(data) {
+      return data.keys().hasAll(['titleFa', 'titleEn', 'introFa', 'introEn', 'email', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'eyebrowFa', 'eyebrowEn', 'titleFa', 'titleEn',
+          'introFa', 'introEn', 'email',
+          'linkedinLabel', 'linkedinUrl', 'githubLabel', 'githubUrl', 'updatedAt'
+        ]) &&
+        (!('eyebrowFa' in data) || isBoundedString(data.eyebrowFa, 1, 60)) &&
+        (!('eyebrowEn' in data) || isBoundedString(data.eyebrowEn, 1, 60)) &&
+        isBoundedString(data.titleFa, 1, 80) &&
+        isBoundedString(data.titleEn, 1, 80) &&
+        isBoundedString(data.introFa, 1, 600) &&
+        isBoundedString(data.introEn, 1, 600) &&
+        isValidEmail(data.email) &&
+        (!('linkedinLabel' in data) || isBoundedString(data.linkedinLabel, 1, 100)) &&
+        (!('linkedinUrl' in data) || isValidSafeUrlOrEmpty(data.linkedinUrl)) &&
+        (!('githubLabel' in data) || isBoundedString(data.githubLabel, 1, 100)) &&
+        (!('githubUrl' in data) || isValidSafeUrlOrEmpty(data.githubUrl)) &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidSiteContent(sectionId, data) {
+      return (sectionId == 'home' && isValidHomeContent(data)) ||
+        (sectionId == 'about' && isValidAboutContent(data)) ||
+        (sectionId == 'resume' && isValidResumeContent(data)) ||
+        (sectionId == 'projectsMeta' && isValidProjectsMetaContent(data)) ||
+        (sectionId == 'contact' && isValidContactContent(data));
+    }
+
+    // ---- Project Validation Blueprint ----
+    function isValidProject(data) {
+      return data.keys().hasAll([
+          'order', 'featured', 'categoryId', 'categoryLabelFa', 'categoryLabelEn',
+          'year', 'codeLabel', 'titleFa', 'titleEn', 'outcomeFa', 'outcomeEn',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'order', 'featured', 'categoryId', 'categoryLabelFa', 'categoryLabelEn',
+          'year', 'codeLabel', 'imageUrl',
+          'titleFa', 'titleEn', 'outcomeFa', 'outcomeEn',
+          'descriptionFa', 'descriptionEn', 'awardFa', 'awardEn',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.order is number && data.order >= 0 && data.order <= 1000 &&
+        data.featured is bool &&
+        isBoundedString(data.categoryId, 1, 40) && data.categoryId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        isBoundedString(data.categoryLabelFa, 1, 60) &&
+        isBoundedString(data.categoryLabelEn, 1, 60) &&
+        isBoundedString(data.year, 1, 20) &&
+        isBoundedString(data.codeLabel, 1, 30) &&
+        (!('imageUrl' in data) || isValidSafeUrlOrEmpty(data.imageUrl)) &&
+        isBoundedString(data.titleFa, 1, 120) &&
+        isBoundedString(data.titleEn, 1, 120) &&
+        isBoundedString(data.outcomeFa, 1, 260) &&
+        isBoundedString(data.outcomeEn, 1, 260) &&
+        (!('descriptionFa' in data) || isBoundedString(data.descriptionFa, 0, 3000)) &&
+        (!('descriptionEn' in data) || isBoundedString(data.descriptionEn, 0, 3000)) &&
+        (!('awardFa' in data) || isBoundedString(data.awardFa, 0, 160)) &&
+        (!('awardEn' in data) || isBoundedString(data.awardEn, 0, 160)) &&
+        data.updatedAt == request.time;
+    }
+
+    // ---- Message & Reply Validation Blueprints ----
+    function isValidMessage(data) {
+      return data.keys().hasAll([
+          'senderName', 'senderEmail', 'language', 'body', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'senderName', 'senderEmail', 'language', 'body', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        isBoundedString(data.senderName, 1, 120) &&
+        isValidEmail(data.senderEmail) &&
+        (data.language == 'fa' || data.language == 'en') &&
+        isBoundedString(data.body, 1, 4000) &&
+        (data.status == 'unread' || data.status == 'read' || data.status == 'replied') &&
+        data.updatedAt == request.time;
+    }
+
+    function isValidReply(data) {
+      return data.keys().hasAll(['body', 'authorUid', 'authorName', 'createdAt']) &&
+        data.keys().hasOnly(['body', 'authorUid', 'authorName', 'createdAt']) &&
+        isBoundedString(data.body, 1, 4000) &&
+        data.authorUid == request.auth.uid &&
+        isBoundedString(data.authorName, 1, 120) &&
+        data.createdAt == request.time;
+    }
+
+    // ---- Collection Rules ----
+    match /siteContent/{sectionId} {
+      allow get: if isValidId(sectionId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(sectionId) && isValidSiteContent(sectionId, incoming());
+      allow update: if isAdmin() && isValidId(sectionId) && isValidSiteContent(sectionId, incoming());
+      allow delete: if false;
+    }
+
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId);
+      allow list: if true;
+      allow create: if isAdmin() && isValidId(projectId) && isValidProject(incoming()) && incoming().createdAt == request.time;
+      allow update: if isAdmin() && isValidId(projectId) && isValidProject(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'order', 'featured', 'categoryId', 'categoryLabelFa', 'categoryLabelEn',
+          'year', 'codeLabel', 'imageUrl',
+          'titleFa', 'titleEn', 'outcomeFa', 'outcomeEn',
+          'descriptionFa', 'descriptionEn', 'awardFa', 'awardEn',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    match /messages/{messageId} {
+      // Strictly PII isolated: only admin can read, list, update, or delete visitor messages
+      allow get: if isAdmin() && isValidId(messageId);
+      allow list: if isAdmin();
+      // Public contact form submission
+      allow create: if isValidId(messageId) &&
+        isValidMessage(incoming()) &&
+        incoming().status == 'unread' &&
+        incoming().createdAt == request.time;
+      // Admin status transitions only
+      allow update: if isAdmin() &&
+        isValidId(messageId) &&
+        isValidMessage(incoming()) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().senderName == existing().senderName &&
+        incoming().senderEmail == existing().senderEmail &&
+        incoming().language == existing().language &&
+        incoming().body == existing().body &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isAdmin() && isValidId(messageId);
+
+      match /replies/{replyId} {
+        allow get: if isAdmin() && isValidId(messageId) && isValidId(replyId) &&
+          exists(/databases/$(database)/documents/messages/$(messageId));
+        allow list: if isAdmin() && isValidId(messageId);
+        // Atomic guarantee: creating a reply MUST mark parent message as 'replied' in the same batch
+        allow create: if isAdmin() &&
+          isValidId(messageId) &&
+          isValidId(replyId) &&
+          isValidReply(incoming()) &&
+          exists(/databases/$(database)/documents/messages/$(messageId)) &&
+          getAfter(/databases/$(database)/documents/messages/$(messageId)).data.status == 'replied';
+        allow update: if false;
+        allow delete: if isAdmin() && isValidId(messageId) && isValidId(replyId);
+      }
+    }
+
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /test/{docId} {
+      allow read, write: if false;
+    }
+  }
+}

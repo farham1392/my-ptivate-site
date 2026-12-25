@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "HomeContent": {
+      "title": "Home Content",
+      "description": "Editable bilingual content for the Home page.",
+      "type": "object",
+      "properties": {
+        "eyebrowEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "nameFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "nameEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "roleFa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "roleEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "introFa": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "introEn": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "resumeCtaFa": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "resumeCtaEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "projectsCtaFa": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "projectsCtaEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "aboutTeaserFa": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "aboutTeaserEn": { "type": "string", "minLength": 1, "maxLength": 800 },
+        "moreAboutFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "moreAboutEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "focusItems": { "type": "array", "description": "Up to 6 focus highlight cards" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["nameFa", "nameEn", "roleFa", "roleEn", "introFa", "introEn", "focusItems", "updatedAt"]
+    },
+    "AboutContent": {
+      "title": "About Content",
+      "description": "Editable bilingual biography, working principles, and tools for the About page.",
+      "type": "object",
+      "properties": {
+        "eyebrowFa": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "eyebrowEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "titleFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "paragraphsFa": { "type": "array", "description": "Up to 8 biography paragraphs in Persian" },
+        "paragraphsEn": { "type": "array", "description": "Up to 8 biography paragraphs in English" },
+        "principlesHeadingFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "principlesHeadingEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "principles": { "type": "array", "description": "Up to 6 working principle cards" },
+        "toolsHeadingFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "toolsHeadingEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tools": { "type": "array", "description": "Up to 16 bilingual tool labels" },
+        "ctaHeadingFa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ctaHeadingEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ctaButtonFa": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "ctaButtonEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleFa", "titleEn", "paragraphsFa", "paragraphsEn", "principles", "tools", "updatedAt"]
+    },
+    "ResumeContent": {
+      "title": "Resume Content",
+      "description": "Editable bilingual resume summary, experience timeline, education, expertise, and languages.",
+      "type": "object",
+      "properties": {
+        "eyebrowFa": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "eyebrowEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "titleFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "roleFa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "roleEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cityFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "cityEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "shortBioFa": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "shortBioEn": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "expertise": { "type": "array", "description": "Up to 16 bilingual expertise items" },
+        "languages": { "type": "array", "description": "Up to 8 bilingual language items" },
+        "experiences": { "type": "array", "description": "Up to 20 timeline experience/award entries" },
+        "educations": { "type": "array", "description": "Up to 10 education entries" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roleFa", "roleEn", "cityFa", "cityEn", "shortBioFa", "shortBioEn", "email", "experiences", "educations", "expertise", "languages", "updatedAt"]
+    },
+    "ProjectsMetaContent": {
+      "title": "Projects Meta Content",
+      "description": "Editable bilingual heading, intro, and category definitions for the Projects page.",
+      "type": "object",
+      "properties": {
+        "titleFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "introFa": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "introEn": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "categories": { "type": "array", "description": "Up to 8 category filters" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleFa", "titleEn", "introFa", "introEn", "categories", "updatedAt"]
+    },
+    "ContactContent": {
+      "title": "Contact Content",
+      "description": "Editable bilingual contact intro and public contact links.",
+      "type": "object",
+      "properties": {
+        "eyebrowFa": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "eyebrowEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "titleFa": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "introFa": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "introEn": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "linkedinLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "githubLabel": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "githubUrl": { "type": "string", "maxLength": 300 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleFa", "titleEn", "introFa", "introEn", "email", "updatedAt"]
+    },
+    "Project": {
+      "title": "Project",
+      "description": "An invention or scientific research project showcased on Home and Projects.",
+      "type": "object",
+      "properties": {
+        "order": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryLabelFa": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "categoryLabelEn": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "year": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "codeLabel": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "titleFa": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "outcomeFa": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "outcomeEn": { "type": "string", "minLength": 1, "maxLength": 260 },
+        "descriptionFa": { "type": "string", "maxLength": 3000 },
+        "descriptionEn": { "type": "string", "maxLength": 3000 },
+        "awardFa": { "type": "string", "maxLength": 160 },
+        "awardEn": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["order", "featured", "categoryId", "categoryLabelFa", "categoryLabelEn", "year", "codeLabel", "titleFa", "titleEn", "outcomeFa", "outcomeEn", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Contact Message",
+      "description": "A visitor message submitted via the public Contact form. Contains PII and is strictly readable only by admins.",
+      "type": "object",
+      "properties": {
+        "senderName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "senderEmail": { "type": "string", "format": "email", "minLength": 3, "maxLength": 160, "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$" },
+        "language": { "type": "string", "enum": ["fa", "en"] },
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "status": { "type": "string", "enum": ["unread", "read", "replied"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderName", "senderEmail", "language", "body", "status", "createdAt", "updatedAt"]
+    },
+    "MessageReply": {
+      "title": "Message Reply",
+      "description": "An admin reply attached to a contact message thread.",
+      "type": "object",
+      "properties": {
+        "body": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["body", "authorUid", "authorName", "createdAt"]
+    },
+    "AdminMarker": {
+      "title": "Admin Role Marker",
+      "description": "Trusted server-managed admin allowlist entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email"]
+    }
+  },
+  "firestore": {
+    "/siteContent/{sectionId}": {
+      "schema": { "$ref": "#/entities/HomeContent" },
+      "description": "Publicly readable CMS documents for home, about, resume, projectsMeta, and contact pages."
+    },
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Publicly readable invention and research projects."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/Message" },
+      "description": "Contact form submissions. Public create with strict validation; admin-only read/update/delete."
+    },
+    "/messages/{messageId}/replies/{replyId}": {
+      "schema": { "$ref": "#/entities/MessageReply" },
+      "description": "Admin replies for a message thread. Admin-only access with atomic parent status update."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Trusted admin allowlist. No client writes allowed."
+    }
+  }
+}

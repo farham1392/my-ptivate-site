@@ -1,0 +1,256 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رزومه — Zarrin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11908e07687eddae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#16130F',
+        'ink-soft': '#3A342C',
+        'parchment': '#F4EFE6',
+        'parchment-deep': '#E7DFD2',
+        'surface': '#FBF8F3',
+        'gold': '#C6A15B',
+        'gold-soft': '#E7D7A1',
+        'gold-ink': '#6E5420',
+        'bronze': '#8C6239',
+        'line': '#D9D0C2',
+        'on-ink': '#F4EFE6',
+        'muted-on-ink': '#C8BBA8',
+        'error': '#8E3B32',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'md': '6px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '40px',
+        'xxl': '72px',
+        'section': '96px',
+        'gutter': '24px',
+        'page-max': '1120px',
+        'margin-desktop': '48px',
+        'margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'eyebrow': ['"Outfit"', 'sans-serif'],
+        'meta': ['"Outfit"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-fa': ['64px', { lineHeight: '1.15', letterSpacing: '0em', fontWeight: '700' }],
+        'headline-fa': ['40px', { lineHeight: '1.25', letterSpacing: '0em', fontWeight: '650' }],
+        'title-fa': ['24px', { lineHeight: '1.35', letterSpacing: '0em', fontWeight: '600' }],
+        'body-fa': ['17px', { lineHeight: '1.85', letterSpacing: '0em', fontWeight: '400' }],
+        'label-fa': ['13px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '500' }],
+        'display-latin': ['64px', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '560' }],
+        'eyebrow-latin': ['12px', { lineHeight: '1', letterSpacing: '0.16em', fontWeight: '500' }],
+        'meta-latin': ['14px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '450' }],
+        'display-en': ['64px', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '560' }],
+        'headline-en': ['40px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '560' }],
+        'title-en': ['24px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '560' }],
+        'body-en': ['17px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'label-en': ['13px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@560&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;450;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html[lang="fa"] { font-family: 'Vazirmatn', sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-parchment text-ink min-h-screen flex flex-col">
+
+  <!-- Sticky Parchment Navigation (72px, 1px gold bottom rule) -->
+  <header class="sticky top-0 z-30 bg-parchment border-b border-gold">
+    <div class="max-w-page-max mx-auto px-margin-desktop h-xxl flex items-center justify-between gap-lg">
+      <!-- Inline-start: Person's Name -->
+      <a href="#" class="text-ink font-semibold text-title-fa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink" data-design-text-token="title-fa">فرهام</a>
+
+      <!-- Center: Five Public Persian Links -->
+      <nav aria-label="ناوبری اصلی" class="flex items-center gap-xl">
+        <a href="#" class="py-xs text-ink font-medium text-label-fa hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">خانه</a>
+        <a href="#" class="py-xs text-ink font-medium text-label-fa hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">درباره من</a>
+        <a href="#" aria-current="page" class="relative py-xs text-gold-ink font-medium text-label-fa focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink" data-design-text-token="label-fa">
+          <span>رزومه</span>
+          <span class="block w-[12px] h-px bg-gold mt-xs" aria-hidden="true"></span>
+        </a>
+        <a href="#" class="py-xs text-ink font-medium text-label-fa hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">پروژه‌ها</a>
+        <a href="#" class="py-xs text-ink font-medium text-label-fa hover:text-gold-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">تماس</a>
+      </nav>
+
+      <!-- Inline-end: Text Language Switch (FA / EN) -->
+      <!-- COMPONENT: language-switch -->
+      <div data-component-id="language-switch" data-component-type="button" data-component-variant="language-switch" dir="ltr" class="inline-flex items-center h-8 font-label text-label-en" role="group" aria-label="تغییر زبان">
+        <button type="button" aria-pressed="true" class="min-w-[48px] h-8 px-sm text-gold-ink font-medium rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-ink">
+          <span data-design-text-token="label-en">FA</span>
+        </button>
+        <span class="w-px h-4 bg-line" aria-hidden="true"></span>
+        <button type="button" aria-pressed="false" class="min-w-[48px] h-8 px-sm text-ink-soft hover:text-ink rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-en">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-section">
+    <div class="max-w-page-max mx-auto px-margin-desktop flex flex-col gap-xl">
+      <!-- Header Row: Title, Gold-Ink Eyebrow & Single Gold Button -->
+      <div class="flex items-end justify-between gap-lg pb-xl border-b border-line">
+        <div class="flex flex-col gap-xs">
+          <p class="text-label-fa text-gold-ink" data-design-text-token="label-fa">سوابق</p>
+          <h1 class="text-headline-fa text-ink" data-design-text-token="headline-fa">رزومه</h1>
+        </div>
+
+        <!-- COMPONENT: button-primary-fa -->
+        <a href="#" data-component-id="button-primary-fa" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center h-12 px-lg rounded-md bg-gold text-ink text-label-fa hover:bg-gold-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-fa">دانلود PDF</span>
+        </a>
+      </div>
+
+      <!-- Two-Column Body: Sticky Sidebar + Vertical Timeline -->
+      <div class="grid grid-cols-12 gap-gutter items-start">
+        <!-- Narrow Sticky Column at Inline-Start -->
+        <aside class="col-span-4 sticky top-24 bg-surface border border-line rounded-lg p-lg flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs">
+            <h2 class="text-title-fa text-ink" data-design-text-token="title-fa">فرهام</h2>
+            <p class="text-body-fa text-ink-soft" data-design-text-token="body-fa">مخترع و پژوهشگر</p>
+            <p class="text-label-fa text-ink-soft pt-xs" data-design-text-token="label-fa">[شهر]</p>
+            <a href="mailto:farhamzamani9287@gmail.com" dir="ltr" class="font-meta text-meta-latin text-gold-ink underline underline-offset-[3px] hover:text-ink w-fit pt-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink" data-design-text-token="meta-latin">farhamzamani9287@gmail.com</a>
+          </div>
+
+          <div class="border-t border-line pt-lg flex flex-col gap-sm">
+            <h3 class="text-label-fa font-medium text-ink" data-design-text-token="label-fa">تخصص</h3>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="inline-flex items-center h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">اختراع و نمونه‌سازی</span>
+              <span class="inline-flex items-center h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">پژوهش علمی</span>
+              <span class="inline-flex items-center h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">نجوم</span>
+              <span class="inline-flex items-center h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">رقابت‌های بین‌المللی</span>
+            </div>
+          </div>
+
+          <div class="border-t border-line pt-lg flex flex-col gap-sm">
+            <h3 class="text-label-fa font-medium text-ink" data-design-text-token="label-fa">زبان‌ها</h3>
+            <div class="flex flex-wrap items-center gap-xs">
+              <span class="inline-flex items-center h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">فارسی</span>
+              <span class="inline-flex items-center h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">انگلیسی</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Wide Column: Vertical Timeline (Experience + Education) -->
+        <div class="col-span-8 flex flex-col gap-xxl">
+          <!-- Experience Timeline -->
+          <section aria-label="سوابق و افتخارات" class="relative border-s border-line ps-lg flex flex-col gap-xl">
+            <!-- Entry 1 -->
+            <article class="relative flex flex-col items-start gap-xs">
+              <span class="w-2 h-2 bg-gold rounded-none absolute -start-lg -translate-x-1/2 top-2" aria-hidden="true"></span>
+              <span class="font-meta text-meta-latin text-gold-ink" dir="ltr" data-design-text-token="meta-latin">[سال]</span>
+              <h3 class="text-title-fa text-ink" data-design-text-token="title-fa">مدال طلای اختراعات</h3>
+              <p class="text-body-fa text-ink-soft" data-design-text-token="body-fa">مسابقات مخترعین سوئیس</p>
+              <p class="text-body-fa text-ink-soft max-w-[65ch] text-pretty pt-xs" data-design-text-token="body-fa">
+                کسب مدال طلا در مسابقات بین‌المللی مخترعین سوئیس و عضویت در انجمن بین‌المللی مخترعین.
+              </p>
+            </article>
+
+            <!-- Entry 2 -->
+            <article class="relative flex flex-col items-start gap-xs">
+              <span class="w-2 h-2 bg-gold rounded-none absolute -start-lg -translate-x-1/2 top-2" aria-hidden="true"></span>
+              <span class="font-meta text-meta-latin text-gold-ink" dir="ltr" data-design-text-token="meta-latin">[سال]</span>
+              <h3 class="text-title-fa text-ink" data-design-text-token="title-fa">مدال برنز</h3>
+              <p class="text-body-fa text-ink-soft" data-design-text-token="body-fa">مسابقات بین‌المللی 1i1w ترکیه</p>
+              <p class="text-body-fa text-ink-soft max-w-[65ch] text-pretty pt-xs" data-design-text-token="body-fa">
+                حضور در مسابقات بین‌المللی 1i1w ترکیه و کسب مدال برنز در بخش اختراعات.
+              </p>
+            </article>
+
+            <!-- Entry 3 -->
+            <article class="relative flex flex-col items-start gap-xs">
+              <span class="w-2 h-2 bg-gold rounded-none absolute -start-lg -translate-x-1/2 top-2" aria-hidden="true"></span>
+              <span class="font-meta text-meta-latin text-gold-ink" dir="ltr" data-design-text-token="meta-latin">[سال]</span>
+              <h3 class="text-title-fa text-ink" data-design-text-token="title-fa">رتبه یک استان در بخش نجوم</h3>
+              <p class="text-body-fa text-ink-soft" data-design-text-token="body-fa">جشنواره علمی پژوهشی</p>
+              <p class="text-body-fa text-ink-soft max-w-[65ch] text-pretty pt-xs" data-design-text-token="body-fa">
+                کسب رتبه اول استان در بخش نجوم جشنواره علمی پژوهشی.
+              </p>
+            </article>
+          </section>
+
+          <!-- Education Section (Same Timeline Treatment) -->
+          <section class="flex flex-col gap-lg">
+            <h2 class="text-headline-fa text-ink" data-design-text-token="headline-fa">تحصیلات</h2>
+            <div class="relative border-s border-line ps-lg flex flex-col gap-xl">
+              <article class="relative flex flex-col items-start gap-xs">
+                <span class="w-2 h-2 bg-gold rounded-none absolute -start-lg -translate-x-1/2 top-2" aria-hidden="true"></span>
+                <span class="font-meta text-meta-latin text-gold-ink" dir="ltr" data-design-text-token="meta-latin">[سال]</span>
+                <h3 class="text-title-fa text-ink" data-design-text-token="title-fa">[مدرک]</h3>
+                <p class="text-body-fa text-ink-soft" data-design-text-token="body-fa">[دانشگاه]</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Full-Bleed Ink Footer -->
+  <footer class="bg-ink text-on-ink border-t border-gold py-xl">
+    <div class="max-w-page-max mx-auto px-margin-desktop flex flex-col gap-lg">
+      <div class="flex items-start justify-between gap-xl">
+        <div class="flex flex-col gap-xs">
+          <p class="text-title-fa text-on-ink" data-design-text-token="title-fa">فرهام</p>
+          <p class="text-body-fa text-muted-on-ink" data-design-text-token="body-fa">مخترع و پژوهشگر</p>
+          <a href="mailto:farhamzamani9287@gmail.com" dir="ltr" class="font-meta text-meta-latin text-gold-soft underline underline-offset-[3px] hover:text-on-ink w-fit pt-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-soft" data-design-text-token="meta-latin">farhamzamani9287@gmail.com</a>
+        </div>
+
+        <nav aria-label="ناوبری فوتر" class="flex items-center gap-lg">
+          <a href="#" class="text-label-fa text-muted-on-ink hover:text-on-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">خانه</a>
+          <a href="#" class="text-label-fa text-muted-on-ink hover:text-on-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">درباره من</a>
+          <a href="#" class="text-label-fa text-muted-on-ink hover:text-on-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">رزومه</a>
+          <a href="#" class="text-label-fa text-muted-on-ink hover:text-on-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">پروژه‌ها</a>
+          <a href="#" class="text-label-fa text-muted-on-ink hover:text-on-ink transition-colors duration-state-change ease-state-change" data-design-text-token="label-fa">تماس</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

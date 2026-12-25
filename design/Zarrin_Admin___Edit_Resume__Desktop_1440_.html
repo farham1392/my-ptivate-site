@@ -1,0 +1,350 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ویرایش رزومه — پنل مدیریت Zarrin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="11908e07687eddae===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#16130F',
+        'ink-soft': '#3A342C',
+        'parchment': '#F4EFE6',
+        'parchment-deep': '#E7DFD2',
+        'surface': '#FBF8F3',
+        'gold': '#C6A15B',
+        'gold-soft': '#E7D7A1',
+        'gold-ink': '#6E5420',
+        'bronze': '#8C6239',
+        'line': '#D9D0C2',
+        'on-ink': '#F4EFE6',
+        'muted-on-ink': '#C8BBA8',
+        'error': '#8E3B32',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'md': '6px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '40px',
+        'xxl': '72px',
+        'section': '96px',
+        'gutter': '24px',
+        'page-max': '1120px',
+        'margin-desktop': '48px',
+        'margin-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Fraunces"', 'sans-serif'],
+        'headline': ['"Fraunces"', 'sans-serif'],
+        'title': ['"Fraunces"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'eyebrow': ['"Outfit"', 'sans-serif'],
+        'meta': ['"Outfit"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-fa': ['64px', { lineHeight: '1.15', letterSpacing: '0em', fontWeight: '700' }],
+        'headline-fa': ['40px', { lineHeight: '1.25', letterSpacing: '0em', fontWeight: '650' }],
+        'title-fa': ['24px', { lineHeight: '1.35', letterSpacing: '0em', fontWeight: '600' }],
+        'body-fa': ['17px', { lineHeight: '1.85', letterSpacing: '0em', fontWeight: '400' }],
+        'label-fa': ['13px', { lineHeight: '1.4', letterSpacing: '0em', fontWeight: '500' }],
+        'display-latin': ['64px', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '560' }],
+        'eyebrow-latin': ['12px', { lineHeight: '1', letterSpacing: '0.16em', fontWeight: '500' }],
+        'meta-latin': ['14px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '450' }],
+        'display-en': ['64px', { lineHeight: '1.05', letterSpacing: '-0.03em', fontWeight: '560' }],
+        'headline-en': ['40px', { lineHeight: '1.15', letterSpacing: '-0.02em', fontWeight: '560' }],
+        'title-en': ['24px', { lineHeight: '1.3', letterSpacing: '-0.01em', fontWeight: '560' }],
+        'body-en': ['17px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'label-en': ['13px', { lineHeight: '1.4', letterSpacing: '0.01em', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;650;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;450;500&amp;display=swap" rel="stylesheet">
+  <style>
+    html[lang="fa"] { font-family: 'Vazirmatn', sans-serif; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-parchment text-ink min-h-screen flex flex-col">
+
+  <!-- 64px Parchment Top Bar -->
+  <header class="h-16 bg-parchment border-b border-line px-lg flex items-center justify-between gap-md">
+    <h1 class="text-title-fa text-ink" data-design-text-token="title-fa">ویرایش رزومه</h1>
+    <button data-component-id="button-primary-fa" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center h-12 px-lg rounded-md bg-gold text-ink text-label-fa hover:bg-gold-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-ink transition-colors duration-state-change ease-state-change">
+      <span data-design-text-token="label-fa">ذخیره</span>
+    </button>
+  </header>
+
+  <div class="flex-1 flex min-h-screen">
+    <!-- 240px Parchment-Deep Rail -->
+    <aside class="w-[240px] shrink-0 bg-parchment-deep border-e border-line flex flex-col justify-between py-lg">
+      <nav aria-label="ناوبری مدیریت" class="flex flex-col gap-xs">
+        <a href="#" aria-current="page" class="min-h-[48px] px-lg flex items-center border-s-2 border-gold text-ink font-medium text-body-fa" data-design-text-token="body-fa">نوشته‌ها</a>
+        <a href="#" class="min-h-[48px] px-lg flex items-center justify-between text-ink-soft hover:text-ink font-medium text-body-fa" data-design-text-token="body-fa">
+          <span>پیام‌ها</span>
+          <span class="inline-flex items-center justify-center w-6 h-6 bg-ink text-parchment font-meta text-meta-latin rounded-none" dir="ltr" data-design-text-token="meta-latin">3</span>
+        </a>
+      </nav>
+
+      <div class="px-lg pt-lg border-t border-line">
+        <a href="#" class="min-h-[48px] inline-flex items-center text-ink-soft hover:text-ink text-body-fa" data-design-text-token="body-fa">خروج</a>
+      </div>
+    </aside>
+
+    <!-- Main Resume Editor Column (max 880px) -->
+    <main class="flex-1 p-xl">
+      <div class="max-w-[880px] flex flex-col gap-xl">
+        <!-- Paired Fields: نقش، شهر، معرفی کوتاه -->
+        <section class="flex flex-col gap-md">
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-sm">
+            <span class="text-label-fa font-medium text-ink-soft" data-design-text-token="label-fa">نقش</span>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">فارسی</span>
+                <input type="text" value="[نقش]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">English</span>
+                <input type="text" value="[Role]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-sm">
+            <span class="text-label-fa font-medium text-ink-soft" data-design-text-token="label-fa">شهر</span>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">فارسی</span>
+                <input type="text" value="[شهر]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">English</span>
+                <input type="text" value="[City]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+          </div>
+
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-sm">
+            <span class="text-label-fa font-medium text-ink-soft" data-design-text-token="label-fa">معرفی کوتاه</span>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">فارسی</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">[معرفی کوتاه]</textarea>
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">English</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">[Short bio]</textarea>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Group: سوابق (3 Stacked Cards) -->
+        <section class="flex flex-col gap-md">
+          <h2 class="text-title-fa text-ink" data-design-text-token="title-fa">سوابق</h2>
+
+          <!-- Experience Card 1 -->
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <label class="flex flex-col gap-xs w-40" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">سال / Year</span>
+                <input type="text" value="[سال]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-meta text-meta-latin focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <button type="button" class="text-ink-soft hover:text-error text-label-fa" data-design-text-token="label-fa">حذف</button>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">سمت (فارسی)</span>
+                <input type="text" value="[سمت]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Role (English)</span>
+                <input type="text" value="[Role]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">شرکت (فارسی)</span>
+                <input type="text" value="[شرکت]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Company (English)</span>
+                <input type="text" value="[Company]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">توضیح (فارسی)</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">[دو جمله]</textarea>
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Summary (English)</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">[Two sentences]</textarea>
+              </label>
+            </div>
+          </div>
+
+          <!-- Experience Card 2 -->
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <label class="flex flex-col gap-xs w-40" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">سال / Year</span>
+                <input type="text" value="[سال]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-meta text-meta-latin focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <button type="button" class="text-ink-soft hover:text-error text-label-fa" data-design-text-token="label-fa">حذف</button>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">سمت (فارسی)</span>
+                <input type="text" value="[سمت]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Role (English)</span>
+                <input type="text" value="[Role]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">شرکت (فارسی)</span>
+                <input type="text" value="[شرکت]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Company (English)</span>
+                <input type="text" value="[Company]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">توضیح (فارسی)</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">[دو جمله]</textarea>
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Summary (English)</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">[Two sentences]</textarea>
+              </label>
+            </div>
+          </div>
+
+          <!-- Experience Card 3 -->
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-md">
+            <div class="flex items-center justify-between">
+              <label class="flex flex-col gap-xs w-40" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">سال / Year</span>
+                <input type="text" value="[سال]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-meta text-meta-latin focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <button type="button" class="text-ink-soft hover:text-error text-label-fa" data-design-text-token="label-fa">حذف</button>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">سمت (فارسی)</span>
+                <input type="text" value="[سمت]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Role (English)</span>
+                <input type="text" value="[Role]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">شرکت (فارسی)</span>
+                <input type="text" value="[شرکت]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Company (English)</span>
+                <input type="text" value="[Company]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">توضیح (فارسی)</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">[دو جمله]</textarea>
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Summary (English)</span>
+                <textarea class="min-h-[120px] p-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">[Two sentences]</textarea>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" class="text-gold-ink text-label-fa underline underline-offset-[3px] hover:text-ink w-fit" data-design-text-token="label-fa">افزودن سابقه</button>
+        </section>
+
+        <!-- Group: تحصیلات -->
+        <section class="flex flex-col gap-md">
+          <h2 class="text-title-fa text-ink" data-design-text-token="title-fa">تحصیلات</h2>
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-col gap-md">
+            <label class="flex flex-col gap-xs w-40" dir="ltr">
+              <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">سال / Year</span>
+              <input type="text" value="[سال]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-meta text-meta-latin focus:border-gold-ink focus:ring-0 focus:outline-none">
+            </label>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">مدرک (فارسی)</span>
+                <input type="text" value="[مدرک]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">Degree (English)</span>
+                <input type="text" value="[Degree]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-md">
+              <label class="flex flex-col gap-xs">
+                <span class="text-label-fa text-ink-soft" data-design-text-token="label-fa">دانشگاه (فارسی)</span>
+                <input type="text" value="[دانشگاه]" class="h-12 px-md rounded-md bg-surface border border-line text-ink text-body-fa focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+              <label class="flex flex-col gap-xs" dir="ltr">
+                <span class="font-label text-label-en text-ink-soft" data-design-text-token="label-en">University (English)</span>
+                <input type="text" value="[University]" class="h-12 px-md rounded-md bg-surface border border-line text-ink font-body text-body-en focus:border-gold-ink focus:ring-0 focus:outline-none">
+              </label>
+            </div>
+          </div>
+          <button type="button" class="text-gold-ink text-label-fa underline underline-offset-[3px] hover:text-ink w-fit" data-design-text-token="label-fa">افزودن تحصیل</button>
+        </section>
+
+        <!-- Group: مهارت‌ها -->
+        <section class="flex flex-col gap-md">
+          <h2 class="text-title-fa text-ink" data-design-text-token="title-fa">مهارت‌ها</h2>
+          <div class="bg-surface border border-line rounded-lg p-lg flex flex-wrap items-center gap-sm">
+            <span class="inline-flex items-center gap-xs h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">[تخصص ۱] / [Skill 1]</span>
+            <span class="inline-flex items-center gap-xs h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">[تخصص ۲] / [Skill 2]</span>
+            <span class="inline-flex items-center gap-xs h-8 px-md rounded-full bg-parchment-deep text-ink-soft text-label-fa" data-design-text-token="label-fa">[تخصص ۳] / [Skill 3]</span>
+          </div>
+          <button type="button" class="text-gold-ink text-label-fa underline underline-offset-[3px] hover:text-ink w-fit" data-design-text-token="label-fa">افزودن مهارت</button>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>
